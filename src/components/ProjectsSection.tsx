@@ -28,7 +28,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
   const [hoveredProjectId, setHoveredProjectId] = useState<number | null>(null);
 
   const projects: Project[] = [
-    {
+    { 
       id: 1,
       title: "AgroTech",
       category: "AI-Powered Full-Stack Platform",
@@ -40,7 +40,6 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       tags: ["React", "TypeScript", "Python", "Flask"],
       image: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
       githubUrl: "https://github.com/varshcage/AgriProject",
-      liveUrl: "#"
     },
     {
       id: 2,
@@ -53,7 +52,6 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       featured: true,
       tags: ["React", "TypeScript", "Tailwind CSS", "GitHub"],
       image: "linear-gradient(135deg, #f43f5e 0%, #be185d 100%)",
-
     },
     {
       id: 3,
@@ -80,7 +78,6 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       tags: ["Java", "MySQL", "Tailwind CSS", "Git"],
       image: "linear-gradient(135deg, #a855f7 0%, #7e22ce 100%)",
       githubUrl: "https://github.com/varshcage/CSEProj",
-      liveUrl: "#"
     },
     {
       id: 5,
@@ -120,14 +117,40 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       image: "linear-gradient(135deg, #eab308 0%, #ca8a04 100%)",
       githubUrl: "https://github.com/varshcage/MedicCare"
     },
-    
+    {
+      id: 8,
+      title: "SnabbBiz website",
+      category: "Website Design",
+      tagline: "Website for SnabbBiz App",
+      description: "SnabbBiz is a business management platform for POS, inventory, and accounting, designed to help businesses manage sales and operations efficiently",
+      impact: "Integrated frontend design with backend functionality for a seamless healthcare management experience.",
+      timeline: "Design project",
+      featured: false,
+      tags: ["React","TypeScript","Tailwindcss"],
+      image: "linear-gradient(135deg, #08c1ea 0%, #ca8a04 100%)",
+      liveUrl: "https://snabbbiz.com/"
+    },
+        {
+      id: 9,
+      title: "INFODATA System",
+      category: "Website Design",
+      tagline: "Website for INFODATA System(pvt)ltd",
+      description: "INFODATA System is a Sri Lankan software company providing business management, POS, accounting, and custom software solutions.",
+      impact: "Integrated frontend design with backend functionality for a seamless healthcare management experience.",
+      timeline: "Design project",
+      featured: false,
+      tags: ["HTML","CSS","JAVASCRIPT"],
+      image: "linear-gradient(135deg, #08c1ea 0%, #041eca 100%)",
+      liveUrl: "https://infodatasystem.lk/"
+    },
+ 
   ];
 
   const filteredProjects = projects.filter((p) => {
     if (filter === "all") return true;
     if (filter === "featured") return p.featured;
     if (filter === "development") return p.tags.some(tag => ["React", "TypeScript", "Python", "Flask", "Java", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "Git", "GitHub"].includes(tag));
-    if (filter === "design") return p.tags.some(tag => ["Figma", "Illustrator", "Photoshop", "Canva"].includes(tag));
+    if (filter === "design") return p.tags.some(tag => ["React","Tailwindcss","Typescript","Figma", "Illustrator", "Photoshop", "Canva"].includes(tag));
     return true;
   });
 
