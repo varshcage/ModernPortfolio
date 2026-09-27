@@ -15,7 +15,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
     { icon: MapPin, label: "Base Location", value: "Badulla, Sri Lanka" },
     { icon: Mail, label: "Direct Email", value: "heshavarshan@gmail.com", href: "mailto:heshavarshan@gmail.com" },
     { icon: Phone, label: "Direct Phone", value: "+94 740 464 926", href: "tel:+94740464926" },
-    { icon: Linkedin, label: "Professional LinkedIn", value: "Srishanker Heshavarshaan", href: "https://www.linkedin.com" },
+    { icon: Linkedin, label: "Professional LinkedIn", value: "Srishanker Heshavarshaan", href: "www.linkedin.com/in/heshavarshaan-srishankar-104a34309" },
     { icon: Palette, label: "Creative Portfolio", value: "Varshcage on Behance", href: "#" },
   ];
 
@@ -45,16 +45,16 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
       className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
     >
       {/* Reusable Header */}
-      <Header 
-        currentPage="about" 
-        onNavigate={onNavigate} 
-        onOpenModal={onOpenModal} 
+      <Header
+        currentPage="about"
+        onNavigate={onNavigate}
+        onOpenModal={onOpenModal}
       />
 
       {/* Main Content */}
       <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-4">
-          
+
           {/* Left Column - Detailed Professional Bio */}
           <div className="col-span-1 lg:col-span-7 flex flex-col justify-start text-left">
             {/* Header and title */}
@@ -141,7 +141,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
 
           {/* Right Column - Carousel + Stats Panel */}
           <div className="col-span-1 lg:col-span-5 flex flex-col gap-6 lg:pl-8">
-            
+
             {/* Stats Panel */}
             <div className="grid grid-cols-3 gap-3">
               {stats.map((stat, idx) => (
@@ -155,7 +155,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
             {/* Contact Interactive Carousel */}
             <div className="p-6 rounded-3xl border border-zinc-800 bg-zinc-950/90 shadow-2xl relative overflow-hidden flex flex-col group">
               <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-rose-500 to-transparent" />
-              
+
               <div className="mb-4">
                 <span className="text-rose-500 text-xs font-mono tracking-[0.3em] uppercase">Identity Ledger</span>
                 <h3 className="text-white font-display text-xl font-bold mt-1">Touchpoint Registry</h3>
@@ -208,7 +208,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                           )}
                         </div>
                       </div>
-                      
+
                       <div className="mt-auto pt-3 border-t border-zinc-900">
                         <div className="flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
@@ -233,9 +233,8 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                   <button
                     key={idx}
                     onClick={() => setActiveCarouselIdx(idx)}
-                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${
-                      activeCarouselIdx === idx ? "bg-rose-500 w-4" : "bg-zinc-800 hover:bg-zinc-600"
-                    }`}
+                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${activeCarouselIdx === idx ? "bg-rose-500 w-4" : "bg-zinc-800 hover:bg-zinc-600"
+                      }`}
                     aria-label={`Carousel index ${idx + 1}`}
                   />
                 ))}
