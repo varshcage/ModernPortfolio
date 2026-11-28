@@ -28,7 +28,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
   const [hoveredProjectId, setHoveredProjectId] = useState<number | null>(null);
 
   const projects: Project[] = [
-    { 
+    {
       id: 1,
       title: "AgroTech",
       category: "AI-Powered Full-Stack Platform",
@@ -104,7 +104,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       image: "linear-gradient(135deg, #ff9a3c 0%, #c2410c 100%)",
       liveUrl: "https://www.polekemarket.com/"
     },
-        {
+    {
       id: 7,
       title: "MediCare",
       category: "Full-Stack Hospital Management Website",
@@ -126,11 +126,11 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       impact: "Integrated frontend design with backend functionality for a seamless healthcare management experience.",
       timeline: "Design project",
       featured: false,
-      tags: ["React","TypeScript","Tailwindcss"],
+      tags: ["React", "TypeScript", "Tailwindcss"],
       image: "linear-gradient(135deg, #38bdf8 0%, #f97316 100%)",
       liveUrl: "https://snabbbiz.com/"
     },
-        {
+    {
       id: 9,
       title: "INFODATA System",
       category: "Website Design",
@@ -139,18 +139,31 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       impact: "Integrated frontend design with backend functionality for a seamless healthcare management experience.",
       timeline: "Design project",
       featured: false,
-      tags: ["HTML","CSS","JAVASCRIPT"],
+      tags: ["HTML", "CSS", "JAVASCRIPT"],
       image: "linear-gradient(135deg, #08c1ea 0%, #041eca 100%)",
       liveUrl: "https://infodatasystem.lk/"
     },
- 
+    {
+      id: 10,
+      title: "Nithyakalyani Boutique",
+      category: "Boutique Website · UI/UX & Frontend",
+      tagline: "Luxury Sarees & Couture Website",
+      description: "A website for Nithyakalyani Boutique, a luxury sarees and couture brand. I designed the interface and built the frontend end to end, from the visual direction and layout to the live site.",
+      impact: "Owned the full front-of-house experience: UI/UX design and frontend development, from concept to launch.",
+      timeline: "Live website",
+      featured: true,
+      tags: ["UI/UX Design", "Frontend", "Fashion & Retail"],
+      image: "linear-gradient(135deg, #2455c4 0%, #ff9a3c 100%)",
+      liveUrl: "https://nithyakalyaniboutique.com/"
+    },
+
   ];
 
   const filteredProjects = projects.filter((p) => {
     if (filter === "all") return true;
     if (filter === "featured") return p.featured;
     if (filter === "development") return p.tags.some(tag => ["React", "TypeScript", "Python", "Flask", "Java", "PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "Git", "GitHub"].includes(tag));
-    if (filter === "design") return p.tags.some(tag => ["React","Tailwindcss","Typescript","Figma", "Illustrator", "Photoshop", "Canva"].includes(tag));
+    if (filter === "design") return p.tags.some(tag => ["React", "Tailwindcss", "Typescript", "Figma", "Illustrator", "Photoshop", "Canva"].includes(tag));
     return true;
   });
 
@@ -166,10 +179,10 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       transition={{ duration: 0.6, ease: "easeInOut" }}
       className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
     >
-      <Header 
-        currentPage="projects" 
-        onNavigate={onNavigate} 
-        onOpenModal={onOpenModal} 
+      <Header
+        currentPage="projects"
+        onNavigate={onNavigate}
+        onOpenModal={onOpenModal}
       />
 
       <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
@@ -199,11 +212,10 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id as any)}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-none ${
-                  filter === tab.id
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-none ${filter === tab.id
                     ? "bg-lamp-500 text-ink-950 shadow-[0_0_15px_rgba(255,154,60,0.3)]"
                     : "text-ink-300 hover:text-ice-100 bg-transparent"
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -242,9 +254,8 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
                   transition={{ duration: 0.4 }}
                   onMouseEnter={() => setHoveredProjectId(project.id)}
                   onMouseLeave={() => setHoveredProjectId(null)}
-                  className={`glass rounded-3xl border overflow-hidden flex flex-col group/project hover:border-glow-500/30 transition-all duration-500 relative ${
-                    project.featured ? 'md:col-span-2 lg:col-span-1' : ''
-                  }`}
+                  className={`glass rounded-3xl border overflow-hidden flex flex-col group/project hover:border-glow-500/30 transition-all duration-500 relative ${project.featured ? 'md:col-span-2 lg:col-span-1' : ''
+                    }`}
                 >
                   {project.featured && (
                     <div className="absolute top-4 left-4 z-30 bg-lamp-500/95 border border-lamp-400 rounded-full px-3 py-1 backdrop-blur-md">
@@ -266,12 +277,12 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
                     )}
                   </div>
 
-                  <div 
+                  <div
                     className="h-44 sm:h-48 relative overflow-hidden flex items-center justify-center p-6"
                     style={{ background: project.image }}
                   >
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:10px_10px] pointer-events-none" />
-                    
+
                     <Folder className="w-12 h-12 text-ice-100/40 group-hover/project:scale-110 group-hover/project:text-ice-100/80 transition-all duration-500 relative z-10" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent pointer-events-none" />
                   </div>
@@ -291,7 +302,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
                     <p className="text-ink-200 text-xs sm:text-sm mt-3 leading-relaxed flex-grow font-body">
                       {project.description}
                     </p>
-                    
+
                     <div className="mt-3 border-l-2 border-glow-500 pl-4">
                       <p className="text-ink-300 text-[11px] leading-relaxed italic">
                         {project.impact}
