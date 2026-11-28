@@ -14,25 +14,25 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
   const heroDescription = "Front-End Developer & Graphic Designer crafting elegant digital experiences — from intuitive interfaces to robust backends.";
 
   const cardsData = [
-    {
-      id: 1,
-      title: "Interactive UI/UX",
-      desc: "Creating seamless web experiences with fine-tuned typography, animations, and fluid responsive design."
+    { 
+      id: 1, 
+      title: "Interactive UI/UX", 
+      desc: "Creating seamless web experiences with fine-tuned typography, animations, and fluid responsive design." 
     },
-    {
-      id: 2,
-      title: "Full-Stack Logic",
-      desc: "Developing reliable server application logic, secure communication bridges, and database solutions."
+    { 
+      id: 2, 
+      title: "Full-Stack Logic", 
+      desc: "Developing reliable server application logic, secure communication bridges, and database solutions." 
     },
-    {
-      id: 3,
-      title: "Graphic & Brand Design",
-      desc: "Harnessing professional design toolkits to forge powerful brand visuals, logos, and digital marketing materials."
+    { 
+      id: 3, 
+      title: "Graphic & Brand Design", 
+      desc: "Harnessing professional design toolkits to forge powerful brand visuals, logos, and digital marketing materials." 
     },
-    {
-      id: 4,
-      title: "Results-Driven Growth",
-      desc: "Deploying production-ready applications that capture attention, engage visitors, and convert them into clients."
+    { 
+      id: 4, 
+      title: "Results-Driven Growth", 
+      desc: "Deploying production-ready applications that capture attention, engage visitors, and convert them into clients." 
     },
   ];
 
@@ -46,10 +46,10 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
       className="w-full h-full relative z-20 flex flex-col justify-between p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
     >
       {/* Reusable Header */}
-      <Header
-        currentPage="hero"
-        onNavigate={onNavigate}
-        onOpenModal={onOpenModal}
+      <Header 
+        currentPage="hero" 
+        onNavigate={onNavigate} 
+        onOpenModal={onOpenModal} 
       />
 
       {/* Body */}
@@ -65,9 +65,9 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
           <div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-8xl font-extrabold tracking-tighter leading-[0.85] text-ice-100 uppercase mt-3">
               Srishanker<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-glow-400 to-amber-500">Heshavarshaan</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-ice-100 via-glow-400 to-lamp-500">Heshavarshaan</span>
             </h1>
-            <div className="w-20 h-1 bg-gradient-to-r from-glow-500 to-amber-500 mt-6 mb-6" />
+            <div className="w-20 h-1 bg-gradient-to-r from-glow-500 to-lamp-500 mt-6 mb-6" />
           </div>
 
           {/* Paragraph */}
@@ -77,14 +77,14 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
 
           {/* Buttons */}
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-            <button
+            <button 
               onClick={() => onOpenModal("watch")}
               className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ice-100 border-2 border-glow-400/70 hover:bg-glow-400 hover:text-ink-950 hover:border-glow-300 transition-all duration-300 active:scale-95 cursor-pointer uppercase shrink-0"
             >
               WATCH SHOWREEL
             </button>
 
-            <button
+            <button 
               onClick={() => onNavigate("about")}
               className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ink-950 bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,154,60,0.4)] cursor-pointer uppercase shrink-0 flex items-center gap-2 group border-none"
             >
@@ -107,7 +107,7 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
             <div className="absolute inset-0 bg-gradient-to-br from-glow-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <div className="flex items-center gap-3 mb-2 relative z-10">
               <motion.div
-                animate={{
+                animate={{ 
                   scale: hoveredCard === card.id ? [1, 1.2, 1] : 1,
                   rotate: hoveredCard === card.id ? [0, -10, 10, 0] : 0
                 }}

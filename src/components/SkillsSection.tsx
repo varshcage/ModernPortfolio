@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Sparkles, Code2, Database, Layers, Palette, Star, ArrowUpRight } from "lucide-react";
+import { Sparkles, Code2, Database, Layers, Palette, Star, ArrowUpRight, BadgeCheck, ExternalLink } from "lucide-react";
 import Header from "./Header";
+import { certifications } from "./certificationsData";
 
 interface SkillsSectionProps {
   onNavigate: (page: "hero" | "about" | "skills" | "projects" | "contact") => void;
@@ -261,6 +262,32 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
               </motion.article>
             );
           })}
+        </section>
+
+        {/* Certifications */}
+        <section className="mt-10" aria-labelledby="certifications-heading">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="w-8 h-px bg-lamp-500" />
+            <h3 id="certifications-heading" className="text-xs font-mono uppercase tracking-[0.3em] text-glow-500">Certifications</h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {certifications.map((cert, idx) => (
+              <div key={cert.title} className="glass rounded-2xl border p-5 flex items-start gap-4">
+                <div className={`shrink-0 w-10 h-10 rounded-xl glass-chip flex items-center justify-center ${idx % 2 === 0 ? "text-glow-400" : "text-lamp-500"}`}>
+                  <BadgeCheck className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-ice-100 font-display font-bold text-sm sm:text-base leading-snug">{cert.title}</h4>
+                  <p className="text-ink-200 text-xs mt-1">{cert.issuer} · {cert.platform} {cert.type}</p>
+                  {cert.url && (
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2 text-[11px] font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
+                      Verify <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
 

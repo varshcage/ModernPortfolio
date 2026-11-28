@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { MapPin, Mail, Phone, Linkedin, Palette, ChevronLeft, ChevronRight, Plus, ExternalLink, GraduationCap, Award, BrainCircuit } from "lucide-react";
+import { MapPin, Mail, Phone, Linkedin, Palette, ChevronLeft, ChevronRight, Plus, ExternalLink, GraduationCap, Award, BrainCircuit, BadgeCheck } from "lucide-react";
 import Header from "./Header";
+import { certifications } from "./certificationsData";
 
 interface AboutSectionProps {
   onNavigate: (page: "hero" | "about" | "skills" | "projects" | "contact") => void;
@@ -120,6 +121,28 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                 </div>
                 <h4 className="text-ice-100 font-bold text-sm">Full-Stack Dev & Brand Design</h4>
                 <p className="text-ink-300 text-xs mt-1">Providing remote software engineering & graphic assets</p>
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div className="mt-8">
+              <p className="text-xs text-ink-300 uppercase tracking-widest font-mono mb-3">Certifications</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {certifications.map((cert, idx) => (
+                  <div key={cert.title} className="glass p-5 rounded-2xl border">
+                    <div className={`flex items-center gap-3 mb-3 ${idx % 2 === 0 ? "text-glow-500" : "text-lamp-500"}`}>
+                      <BadgeCheck className="w-5 h-5" />
+                      <span className="text-xs font-mono uppercase tracking-widest text-ink-200">{cert.platform} {cert.type}</span>
+                    </div>
+                    <h4 className="text-ice-100 font-bold text-sm">{cert.title}</h4>
+                    <p className="text-ink-300 text-xs mt-1">{cert.issuer}</p>
+                    {cert.url && (
+                      <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-[11px] font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
+                        Verify <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
 
