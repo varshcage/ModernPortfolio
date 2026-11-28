@@ -57,21 +57,21 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
         <div className="max-w-3xl">
           {/* Top Label Tag */}
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-rose-500" />
-            <span className="text-rose-500 text-xs font-mono tracking-widest uppercase">Creative Technologist</span>
+            <span className="w-8 h-px bg-lamp-500" />
+            <span className="text-glow-500 text-xs font-mono tracking-widest uppercase">Software Engineer · Frontend · UI/UX</span>
           </div>
 
           {/* Massive Heading */}
           <div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-8xl font-extrabold tracking-tighter leading-[0.85] text-white uppercase mt-3">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-8xl font-extrabold tracking-tighter leading-[0.85] text-ice-100 uppercase mt-3">
               Srishanker<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-rose-500 to-amber-500">Heshavarshaan</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-ice-100 via-glow-400 to-lamp-500">Heshavarshaan</span>
             </h1>
-            <div className="w-20 h-1 bg-gradient-to-r from-rose-500 to-amber-500 mt-6 mb-6" />
+            <div className="w-20 h-1 bg-gradient-to-r from-glow-500 to-lamp-500 mt-6 mb-6" />
           </div>
 
           {/* Paragraph */}
-          <p className="text-zinc-300/90 text-sm sm:text-base md:text-lg leading-relaxed mb-8 font-normal max-w-xl">
+          <p className="text-ink-300/90 text-sm sm:text-base md:text-lg leading-relaxed mb-8 font-normal max-w-xl">
             {heroDescription}
           </p>
 
@@ -79,14 +79,14 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
             <button 
               onClick={() => onOpenModal("watch")}
-              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-white border-2 border-white hover:bg-white hover:text-black hover:border-white transition-all duration-300 active:scale-95 cursor-pointer uppercase shrink-0"
+              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ice-100 border-2 border-glow-400/70 hover:bg-glow-400 hover:text-ink-950 hover:border-glow-300 transition-all duration-300 active:scale-95 cursor-pointer uppercase shrink-0"
             >
               WATCH SHOWREEL
             </button>
 
             <button 
               onClick={() => onNavigate("about")}
-              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-white bg-rose-700 hover:bg-rose-600 active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(244,63,94,0.4)] cursor-pointer uppercase shrink-0 flex items-center gap-2 group border-none"
+              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ink-950 bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,154,60,0.4)] cursor-pointer uppercase shrink-0 flex items-center gap-2 group border-none"
             >
               EXPLORE WORK
               <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
@@ -102,9 +102,9 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
             key={card.id}
             onMouseEnter={() => setHoveredCard(card.id)}
             onMouseLeave={() => setHoveredCard(null)}
-            className="relative p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl bg-zinc-950/70 hover:bg-zinc-950/90 border border-zinc-900/90 hover:border-rose-500/30 transition-all duration-500 group overflow-hidden backdrop-blur-md"
+            className="glass relative p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl border hover:border-glow-500/30 transition-all duration-500 group overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-rose-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-glow-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <div className="flex items-center gap-3 mb-2 relative z-10">
               <motion.div
                 animate={{ 
@@ -112,15 +112,15 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
                   rotate: hoveredCard === card.id ? [0, -10, 10, 0] : 0
                 }}
                 transition={{ duration: 0.4 }}
-                className="text-rose-500 shrink-0"
+                className="text-glow-500 shrink-0"
               >
-                <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-rose-500 text-rose-500" />
+                <Zap className="w-4 h-4 sm:w-5 sm:h-5 fill-glow-500 text-glow-500" />
               </motion.div>
-              <h3 className="font-semibold text-white tracking-wide text-xs sm:text-sm md:text-base">
+              <h3 className="font-semibold text-ice-100 tracking-wide text-xs sm:text-sm md:text-base">
                 {card.title}
               </h3>
             </div>
-            <p className="text-zinc-400 text-[11px] sm:text-xs leading-relaxed relative z-10 transition-colors duration-300 group-hover:text-zinc-300">
+            <p className="text-ink-200 text-[11px] sm:text-xs leading-relaxed relative z-10 transition-colors duration-300 group-hover:text-ice-100">
               {card.desc}
             </p>
           </div>

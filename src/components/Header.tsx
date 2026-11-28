@@ -92,30 +92,30 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
       <div
         className={`w-full flex items-center justify-between transition-all duration-500 ease-in-out h-14 rounded-2xl ${
           isScrolled
-            ? "bg-black/50 backdrop-blur-md border border-zinc-800/60 px-5 shadow-lg"
+            ? "glass px-5"
             : "bg-transparent border-transparent px-0"
         }`}
       >
         {/* Logo */}
         <div 
           onClick={() => onNavigate("hero")}
-          className="font-display text-xl sm:text-2xl font-black tracking-wider text-white select-none cursor-pointer hover:text-rose-400 transition-colors duration-300"
+          className="font-display text-xl sm:text-2xl font-black tracking-wider text-ice-100 select-none cursor-pointer hover:text-glow-400 transition-colors duration-300"
         >
           S.Heshavarshaan
         </div>
 
         {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-zinc-400 font-medium tracking-wide">
+        <nav className="hidden md:flex items-center gap-8 lg:gap-12 text-ink-200 font-medium tracking-wide">
           {links.map((link) => (
             <button
               key={link.label}
               onClick={() => onNavigate(link.page)}
-              className={`hover:text-white transition-colors duration-300 relative py-1 group text-sm font-semibold cursor-pointer bg-transparent border-none p-0 ${
-                currentPage === link.page ? "text-white" : "text-zinc-400"
+              className={`hover:text-ice-100 transition-colors duration-300 relative py-1 group text-sm font-semibold cursor-pointer bg-transparent border-none p-0 ${
+                currentPage === link.page ? "text-ice-100" : "text-ink-200"
               }`}
             >
               {link.label}
-              <span className={`absolute bottom-0 left-0 h-0.5 bg-rose-500 transition-all duration-300 group-hover:w-full ${
+              <span className={`absolute bottom-0 left-0 h-0.5 bg-lamp-500 transition-all duration-300 group-hover:w-full ${
                 currentPage === link.page ? "w-full" : "w-0"
               }`} />
             </button>
@@ -126,7 +126,7 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
         <div className="flex items-center gap-3 sm:gap-4">
           <button
             onClick={() => onNavigate("contact")}
-            className="relative px-5 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-white border border-rose-500/60 hover:border-rose-500 bg-transparent hover:bg-rose-500/10 active:scale-95 transition-all duration-300 hover:shadow-[0_0_15px_rgba(244,63,94,0.3)] cursor-pointer"
+            className="relative px-5 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-ice-100 border border-glow-500/60 hover:border-glow-500 bg-transparent hover:bg-glow-500/10 active:scale-95 transition-all duration-300 hover:shadow-[0_0_15px_rgba(77,148,255,0.3)] cursor-pointer"
           >
             Contact
           </button>
@@ -134,7 +134,7 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
           {/* Mobile Hamburger menu toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 text-zinc-400 hover:text-white focus:outline-none transition-colors bg-transparent border-none cursor-pointer"
+            className="md:hidden p-1.5 text-ink-200 hover:text-ice-100 focus:outline-none transition-colors bg-transparent border-none cursor-pointer"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -149,7 +149,7 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.25 }}
-              className="absolute top-16 left-0 right-0 md:hidden bg-zinc-950/95 border border-rose-500/30 rounded-2xl p-6 flex flex-col gap-4 shadow-2xl backdrop-blur-md z-50 mt-2"
+              className="absolute top-16 left-0 right-0 md:hidden glass-strong rounded-2xl p-6 flex flex-col gap-4 z-50 mt-2"
             >
               {links.map((link) => (
                 <button
@@ -158,8 +158,8 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
                     setMobileMenuOpen(false);
                     onNavigate(link.page);
                   }}
-                  className={`text-base font-semibold py-2 border-b border-zinc-900 last:border-0 text-left bg-transparent border-t-0 border-x-0 cursor-pointer ${
-                    currentPage === link.page ? "text-rose-400 font-bold" : "text-zinc-300 hover:text-white"
+                  className={`text-base font-semibold py-2 border-b border-ink-900 last:border-0 text-left bg-transparent border-t-0 border-x-0 cursor-pointer ${
+                    currentPage === link.page ? "text-glow-400 font-bold" : "text-ink-300 hover:text-ice-100"
                   }`}
                 >
                   {link.label}
