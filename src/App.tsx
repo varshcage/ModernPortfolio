@@ -22,7 +22,7 @@ export default function App() {
 
       {/* Background Looping Video - Desktop */}
       <video
-        src="/src/components/video/Varshan.mp4"
+        src="https://res.cloudinary.com/by1cmiq3/video/upload/v1795852315/Varshan_mbu7y2.mp4"
         autoPlay
         loop
         muted
@@ -32,7 +32,7 @@ export default function App() {
 
       {/* Background Looping Video - Mobile */}
       <video
-        src="/src/components/video/Varshanmob.mp4"
+        src="https://res.cloudinary.com/by1cmiq3/video/upload/v1795852351/Varshanmob_gxklgt.mp4"
         autoPlay
         loop
         muted
