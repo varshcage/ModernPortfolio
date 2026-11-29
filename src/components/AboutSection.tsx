@@ -43,7 +43,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -30 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
+      className="w-full h-full relative z-20 flex flex-col px-4 py-4 sm:p-8 md:p-12 lg:p-16 overflow-y-auto overflow-x-hidden"
     >
       {/* Reusable Header */}
       <Header
@@ -53,22 +53,22 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
       />
 
       {/* Main Content */}
-      <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-4">
+      <main className="flex-grow py-4 sm:py-10 max-w-7xl mx-auto w-full">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start mt-2 sm:mt-4">
 
           {/* Left Column - Detailed Professional Bio */}
-          <div className="col-span-1 lg:col-span-7 flex flex-col justify-start text-left glass-strong rounded-3xl p-6 sm:p-8 lg:p-10">
+          <div className="col-span-1 lg:col-span-7 flex flex-col justify-start text-left glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10">
             {/* Header and title */}
             <div className="mb-6">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-8 h-px bg-lamp-500" />
-                <span className="text-glow-500 text-xs font-mono tracking-[0.3em] uppercase">01 — About Me</span>
+              <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                <span className="w-6 sm:w-8 h-px bg-lamp-500 shrink-0" />
+                <span className="text-glow-500 text-xs font-mono tracking-[0.2em] sm:tracking-[0.3em] uppercase">01 — About Me</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.1] text-ice-100 uppercase mt-3">
+              <h2 className="font-display text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.1] text-ice-100 uppercase mt-2 sm:mt-3">
                 Developer<br />
                 <span className="text-lamp-400">by Logic</span>
               </h2>
-              <div className="w-16 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-500 mt-6" />
+              <div className="w-16 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-500 mt-5 sm:mt-6" />
             </div>
 
             {/* Headline Card */}
@@ -163,37 +163,38 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
           </div>
 
           {/* Right Column - Carousel + Stats Panel */}
-          <div className="col-span-1 lg:col-span-5 flex flex-col gap-6 lg:pl-8">
+          <div className="col-span-1 lg:col-span-5 flex flex-col gap-5 sm:gap-6 lg:pl-8">
 
             {/* Stats Panel */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {stats.map((stat, idx) => (
-                <div key={idx} className="glass rounded-2xl border px-4 py-5 text-center shadow-lg">
-                  <div className="font-display text-2xl sm:text-3xl font-black text-lamp-500">{stat.value}</div>
-                  <div className="mt-1 text-xs uppercase tracking-[0.15em] text-ink-300 leading-tight">{stat.label}</div>
+                <div key={idx} className="glass rounded-2xl border px-2 py-3.5 sm:px-4 sm:py-5 text-center shadow-lg">
+                  <div className="font-display text-xl sm:text-3xl font-black text-lamp-500">{stat.value}</div>
+                  <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-[0.15em] text-ink-300 leading-tight break-words">{stat.label}</div>
                 </div>
               ))}
             </div>
 
             {/* Contact Interactive Carousel */}
-            <div className="glass-strong p-6 rounded-3xl border shadow-2xl relative overflow-hidden flex flex-col group">
+            <div className="glass-strong p-5 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-2xl relative overflow-hidden flex flex-col group">
               <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-glow-500 to-transparent" />
 
-              <div className="mb-4">
-                <span className="text-glow-500 text-xs font-mono tracking-[0.3em] uppercase">Get in touch</span>
-                <h3 className="text-ice-100 font-display text-xl font-bold mt-1">Contact details</h3>
+              <div className="mb-3 sm:mb-4">
+                <span className="text-glow-500 text-xs font-mono tracking-[0.2em] sm:tracking-[0.3em] uppercase">Get in touch</span>
+                <h3 className="text-ice-100 font-display text-lg sm:text-xl font-bold mt-1">Contact details</h3>
                 <div className="w-12 h-0.5 bg-glow-500 mt-2" />
               </div>
 
-              <div className="flex items-center gap-4 w-full my-4">
+              <div className="flex items-center gap-3 sm:gap-4 w-full my-3 sm:my-4">
                 <button
                   onClick={handlePrevCarousel}
-                  className="p-3 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
+                  aria-label="Previous contact detail"
+                  className="hidden sm:flex p-3 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
 
-                <div className="glass-field relative w-full min-h-[160px] rounded-2xl overflow-hidden border flex">
+                <div className="glass-field relative w-full min-h-[144px] sm:min-h-[160px] rounded-2xl overflow-hidden border flex">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeCarouselIdx}
@@ -201,17 +202,17 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -20 }}
                       transition={{ duration: 0.3 }}
-                      className="absolute inset-0 flex flex-col p-5"
+                      className="absolute inset-0 flex flex-col p-4 sm:p-5"
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="w-10 h-10 rounded-xl bg-glow-500/10 border border-glow-500/30 flex items-center justify-center shrink-0">
+                      <div className="flex items-start gap-3 sm:gap-4">
+                        <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-glow-500/10 border border-glow-500/30 flex items-center justify-center shrink-0">
                           {(() => {
                             const Icon = aboutInfo[activeCarouselIdx].icon;
-                            return <Icon className="w-5 h-5 text-glow-400" />;
+                            return <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-glow-400" />;
                           })()}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs text-ink-300 uppercase tracking-wider font-mono">
+                          <p className="text-[11px] sm:text-xs text-ink-300 uppercase tracking-wider font-mono">
                             {aboutInfo[activeCarouselIdx].label}
                           </p>
                           {aboutInfo[activeCarouselIdx].href && aboutInfo[activeCarouselIdx].href !== "#" ? (
@@ -244,28 +245,47 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
 
                 <button
                   onClick={handleNextCarousel}
-                  className="p-3 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
+                  aria-label="Next contact detail"
+                  className="hidden sm:flex p-3 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Progress dots */}
-              <div className="flex items-center justify-center gap-2 mt-2">
-                {aboutInfo.map((_, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveCarouselIdx(idx)}
-                    className={`w-1.5 h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${activeCarouselIdx === idx ? "bg-glow-500 w-4" : "bg-ink-800 hover:bg-ink-600"
-                      }`}
-                    aria-label={`Carousel index ${idx + 1}`}
-                  />
-                ))}
+              {/* Controls & Progress dots */}
+              <div className="flex items-center justify-between sm:justify-center gap-3 mt-1 sm:mt-2">
+                <button
+                  onClick={handlePrevCarousel}
+                  aria-label="Previous contact detail"
+                  className="flex sm:hidden p-2.5 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+
+                <div className="flex items-center justify-center gap-2">
+                  {aboutInfo.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveCarouselIdx(idx)}
+                      className={`h-1.5 rounded-full transition-all duration-300 border-none cursor-pointer ${activeCarouselIdx === idx ? "bg-glow-500 w-5" : "bg-ink-800 hover:bg-ink-600 w-1.5"
+                        }`}
+                      aria-label={`Carousel index ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+
+                <button
+                  onClick={handleNextCarousel}
+                  aria-label="Next contact detail"
+                  className="flex sm:hidden p-2.5 border border-ink-800 hover:border-glow-500/50 hover:bg-glow-500/5 rounded-full transition-all duration-300 text-ink-200 hover:text-ice-100 shrink-0 cursor-pointer bg-transparent"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
 
             {/* Core Values Card */}
-            <div className="glass p-6 rounded-3xl border shadow-xl flex gap-4 items-start">
+            <div className="glass p-5 sm:p-6 rounded-2xl sm:rounded-3xl border shadow-xl flex gap-4 items-start">
               <div className="w-10 h-10 rounded-full bg-glow-500/10 border border-glow-500/30 flex items-center justify-center text-glow-500 shrink-0">
                 <BrainCircuit className="w-5 h-5" />
               </div>
@@ -283,7 +303,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
       </main>
 
       {/* Footer block */}
-      <footer className="mt-auto glass rounded-2xl px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-4 sm:px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-ink-300">
         <div>© 2026 S.HESHAVARSHAAN. DESIGN. DEVELOP. DELIVER.</div>
         <div className="flex gap-4">
           <span className="hover:text-glow-400 cursor-pointer" onClick={() => onNavigate("hero")}>BACK HOME &rarr;</span>

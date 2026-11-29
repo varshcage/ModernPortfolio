@@ -43,7 +43,7 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -50 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full h-full relative z-20 flex flex-col justify-between p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
+      className="w-full h-full relative z-20 flex flex-col justify-between px-4 py-4 sm:p-8 md:p-12 lg:p-16 overflow-y-auto overflow-x-hidden"
     >
       {/* Reusable Header */}
       <Header 
@@ -53,40 +53,40 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
       />
 
       {/* Body */}
-      <main className="flex-grow flex flex-col justify-center my-auto py-10 md:py-16">
-        <div className="w-fit max-w-full glass-strong rounded-3xl p-6 sm:p-8 md:p-10">
+      <main className="flex-grow flex flex-col justify-center my-auto py-6 sm:py-10 md:py-16">
+        <div className="w-full sm:w-fit max-w-full glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10">
           {/* Top Label Tag */}
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-lamp-500" />
-            <span className="text-glow-400 text-xs font-mono tracking-widest uppercase">Software Engineer · Frontend · UI/UX</span>
+          <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+            <span className="w-6 sm:w-8 h-px bg-lamp-500 shrink-0" />
+            <span className="text-glow-400 text-[11px] sm:text-xs font-mono tracking-wider sm:tracking-widest uppercase">Software Engineer · Frontend · UI/UX</span>
           </div>
 
           {/* Massive Heading */}
           <div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.1] text-ice-100 uppercase mt-3">
+            <h1 className="font-display text-[clamp(1.45rem,6.8vw,2.5rem)] sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.1] text-ice-100 uppercase mt-2 sm:mt-3 break-words">
               Srishanker<br />
               <span className="text-lamp-400">Heshavarshaan</span>
             </h1>
-            <div className="w-20 h-1 bg-gradient-to-r from-glow-500 to-lamp-500 mt-6 mb-6" />
+            <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-glow-500 to-lamp-500 mt-4 sm:mt-6 mb-4 sm:mb-6" />
           </div>
 
           {/* Paragraph */}
-          <p className="text-ink-100 text-base md:text-lg leading-relaxed mb-8 font-normal max-w-xl">
+          <p className="text-ink-100 text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8 font-normal max-w-xl">
             {heroDescription}
           </p>
 
           {/* Buttons */}
-          <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
             <button 
               onClick={() => onOpenModal("watch")}
-              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ice-100 border-2 border-glow-400/70 hover:bg-glow-400 hover:text-ink-950 hover:border-glow-300 transition-all duration-300 active:scale-95 cursor-pointer uppercase shrink-0"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ice-100 border-2 border-glow-400/70 hover:bg-glow-400 hover:text-ink-950 hover:border-glow-300 transition-all duration-300 active:scale-95 cursor-pointer uppercase shrink-0 text-center"
             >
               WATCH SHOWREEL
             </button>
 
             <button 
               onClick={() => onNavigate("about")}
-              className="px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ink-950 bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,154,60,0.4)] cursor-pointer uppercase shrink-0 flex items-center gap-2 group border-none"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-full text-xs font-bold tracking-widest text-ink-950 bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,154,60,0.4)] cursor-pointer uppercase shrink-0 flex items-center justify-center gap-2 group border-none"
             >
               EXPLORE WORK
               <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform" />
@@ -96,7 +96,7 @@ export default function HeroSection({ onNavigate, onOpenModal }: HeroSectionProp
       </main>
 
       {/* Footer Row Cards */}
-      <footer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 mt-4">
+      <footer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 mt-4 pb-2">
         {cardsData.map((card) => (
           <div
             key={card.id}

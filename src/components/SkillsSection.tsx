@@ -126,7 +126,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -30 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
+      className="w-full h-full relative z-20 flex flex-col px-4 py-4 sm:p-8 md:p-12 lg:p-16 overflow-y-auto overflow-x-hidden"
     >
       {/* Reusable Header */}
       <Header 
@@ -136,43 +136,43 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
       />
 
       {/* Main Content */}
-      <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
+      <main className="flex-grow py-4 sm:py-10 max-w-7xl mx-auto w-full">
         {/* Intro Banner */}
-        <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mt-4 mb-10">
-          <div className="max-w-2xl text-left glass-strong rounded-3xl p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-lamp-500" />
+        <section className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between mt-2 sm:mt-4 mb-8 sm:mb-10">
+          <div className="max-w-2xl text-left glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-8">
+            <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+              <span className="w-6 sm:w-8 h-px bg-lamp-500 shrink-0" />
               <span className="font-mono text-glow-500 text-xs uppercase tracking-widest">02 — My Skills</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-ice-100 uppercase leading-tight">
+            <h2 className="font-display text-[clamp(1.6rem,6.8vw,2.5rem)] sm:text-5xl font-extrabold text-ice-100 uppercase leading-tight break-words">
               Tech Stack &amp;<br />
               <span className="text-lamp-400">Professional Toolbox</span>
             </h2>
-            <div className="mt-5 h-0.5 w-16 bg-gradient-to-r from-glow-500 to-lamp-500" />
-            <p className="mt-6 text-ink-200 text-base leading-relaxed max-w-xl font-body">
+            <div className="mt-4 sm:mt-5 h-0.5 w-16 bg-gradient-to-r from-glow-500 to-lamp-500" />
+            <p className="mt-4 sm:mt-6 text-ink-200 text-sm sm:text-base leading-relaxed max-w-xl font-body">
               A comprehensive directory of my multi-disciplinary expertise. I balance deep code engineering logic with sophisticated visual design system software.
             </p>
           </div>
 
           {/* Quick Counter Bento Cards */}
-          <div className="grid grid-cols-3 gap-3 sm:min-w-[340px] w-full lg:w-auto">
-            <div className="glass rounded-2xl border p-4 text-center">
-              <div className="font-display text-2xl font-black text-lamp-500">{totalTechs}</div>
-              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Technologies</div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 sm:min-w-[340px] w-full lg:w-auto">
+            <div className="glass rounded-2xl border px-2 py-3.5 sm:p-4 text-center">
+              <div className="font-display text-xl sm:text-2xl font-black text-lamp-500">{totalTechs}</div>
+              <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-ink-300 break-words">Technologies</div>
             </div>
-            <div className="glass rounded-2xl border p-4 text-center">
-              <div className="font-display text-2xl font-black text-lamp-500">{techGroups.length}</div>
-              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Domains</div>
+            <div className="glass rounded-2xl border px-2 py-3.5 sm:p-4 text-center">
+              <div className="font-display text-xl sm:text-2xl font-black text-lamp-500">{techGroups.length}</div>
+              <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-ink-300 break-words">Domains</div>
             </div>
-            <div className="glass rounded-2xl border p-4 text-center">
-              <div className="font-display text-2xl font-black text-lamp-500">SVG</div>
-              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Brand Icons</div>
+            <div className="glass rounded-2xl border px-2 py-3.5 sm:p-4 text-center">
+              <div className="font-display text-xl sm:text-2xl font-black text-lamp-500">SVG</div>
+              <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-normal sm:tracking-wider text-ink-300 break-words">Brand Icons</div>
             </div>
           </div>
         </section>
 
         {/* Dynamic Skills Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-12">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 pb-10 sm:pb-12">
           {techGroups.map((group, groupIndex) => {
             const GroupIcon = group.icon;
             const isHovered = activeGroupIndex === groupIndex;
@@ -182,7 +182,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                 key={group.title}
                 onMouseEnter={() => setActiveGroupIndex(groupIndex)}
                 onMouseLeave={() => setActiveGroupIndex(null)}
-                className={`glass rounded-3xl border p-6 sm:p-8 transition-all duration-500 relative overflow-hidden flex flex-col ${
+                className={`glass rounded-2xl sm:rounded-3xl border p-5 sm:p-8 transition-all duration-500 relative overflow-hidden flex flex-col ${
                   isHovered 
                     ? "border-glow-500/40 shadow-[0_0_30px_rgba(77,148,255,0.08)]" 
                     : ""
@@ -194,13 +194,13 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                 }`} />
 
                 {/* Card Title & Info */}
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div className="text-left">
-                    <div className="flex items-center gap-2.5 text-glow-400 mb-1">
-                      <GroupIcon className="w-5 h-5 text-glow-400" />
+                <div className="mb-5 sm:mb-6 flex items-start justify-between gap-3 sm:gap-4">
+                  <div className="text-left min-w-0">
+                    <div className="flex items-center gap-2 text-glow-400 mb-1">
+                      <GroupIcon className="w-5 h-5 text-glow-400 shrink-0" />
                       <span className="font-mono text-xs tracking-widest uppercase text-ink-300">Domain {groupIndex + 1}</span>
                     </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-ice-100 group-hover:text-glow-400 transition-colors">
+                    <h3 className="font-display text-lg sm:text-2xl font-bold text-ice-100 group-hover:text-glow-400 transition-colors">
                       {group.title}
                     </h3>
                     <p className="mt-2 text-xs leading-relaxed text-ink-200 max-w-sm">
@@ -208,16 +208,16 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                     </p>
                   </div>
 
-                  <span className="glass-field shrink-0 rounded-full border px-3 py-1 text-xs font-mono uppercase tracking-[0.15em] text-ink-300">
+                  <span className="glass-field shrink-0 rounded-full border px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-[0.15em] text-ink-300">
                     {group.items.length} Skills
                   </span>
                 </div>
 
                 {/* Sub-divider line */}
-                <div className="w-full h-px bg-ink-900 mb-6" />
+                <div className="w-full h-px bg-ink-900 mb-5 sm:mb-6" />
 
                 {/* Grid List with percentage sliders */}
-                <ul className="grid grid-cols-1 gap-5 flex-grow">
+                <ul className="grid grid-cols-1 gap-4 sm:gap-5 flex-grow">
                   {group.items.map((item) => (
                     <li
                       key={item.name}
@@ -225,11 +225,11 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                     >
                       <div className="flex items-center justify-between gap-3">
                         {/* Logo & Name */}
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-900 border border-ink-800/60 group-hover/item:border-glow-500/20 transition-all duration-300">
                             <TechLogo item={item} />
                           </div>
-                          <div className="text-left min-w-0">
+                          <div className="text-left min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-ice-100 group-hover/item:text-glow-400 transition-colors">
                               {item.name}
                             </p>
@@ -240,7 +240,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                         </div>
 
                         {/* Star + percentage */}
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 shrink-0">
                           <Star className="w-3 h-3 text-lamp-500 fill-lamp-500" />
                           <span className="text-xs font-mono font-bold text-ink-300">{item.proficiency}%</span>
                         </div>
@@ -291,7 +291,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto glass rounded-2xl px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-4 sm:px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-ink-300">
         <div>THINK. CREATE. INNOVATE.</div>
         <button
           onClick={() => onNavigate("projects")}

@@ -80,7 +80,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -30 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
+      className="w-full h-full relative z-20 flex flex-col px-4 py-4 sm:p-8 md:p-12 lg:p-16 overflow-y-auto overflow-x-hidden"
     >
       {/* Reusable Header */}
       <Header 
@@ -90,18 +90,18 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
       />
 
       {/* Main Grid Content */}
-      <main className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center max-w-7xl mx-auto w-full mt-8 pb-12">
+      <main className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center max-w-7xl mx-auto w-full mt-4 sm:mt-8 pb-8 sm:pb-12">
         
         {/* Left Column - Large Headings (Inspired directly by the reference image) */}
-        <div className="col-span-1 lg:col-span-7 flex flex-col justify-center text-left glass-strong rounded-3xl p-6 sm:p-10">
+        <div className="col-span-1 lg:col-span-7 flex flex-col justify-center text-left glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-10">
           {/* Top Label Tag */}
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-lamp-500" />
-            <span className="text-glow-500 text-xs font-mono tracking-widest uppercase">04 — Contact & Collaborate</span>
+          <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+            <span className="w-6 sm:w-8 h-px bg-lamp-500 shrink-0" />
+            <span className="text-glow-500 text-xs font-mono tracking-wider sm:tracking-widest uppercase">04 — Contact & Collaborate</span>
           </div>
 
           {/* Reference Headline styled perfectly */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[0.9] text-ice-100 uppercase mt-2">
+          <h1 className="font-display text-[clamp(1.65rem,7.5vw,2.65rem)] sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.05] sm:leading-[0.95] text-ice-100 uppercase mt-2 break-words">
             BUILDING INTERFACES<br />
             <span className="text-lamp-400">
               THAT ATTRACT.
@@ -110,7 +110,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
           </h1>
 
           {/* Divider */}
-          <div className="w-20 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-400 mt-6 mb-6" />
+          <div className="w-16 sm:w-20 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-400 mt-5 sm:mt-6 mb-5 sm:mb-6" />
 
           {/* Supporting Text */}
           <p className="text-ink-200 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-normal">
@@ -118,14 +118,14 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
           </p>
 
           {/* Action Buttons styled precisely as in the Reference Image */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 mt-8 sm:mt-10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 mt-6 sm:mt-10">
             {/* Red pill button with white circle arrow */}
             <button
               onClick={() => {
                 const el = document.getElementById("contact-form-section");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-flex items-center gap-4 px-6 py-3.5 sm:px-7 rounded-full bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 group hover:shadow-[0_0_25px_rgba(255,154,60,0.4)] border-none cursor-pointer"
+              className="inline-flex items-center justify-center gap-4 px-6 py-3.5 sm:px-7 rounded-full bg-lamp-500 hover:bg-lamp-600 active:scale-95 transition-all duration-300 group hover:shadow-[0_0_25px_rgba(255,154,60,0.4)] border-none cursor-pointer"
             >
               <div className="w-6 h-6 rounded-full bg-ice-100 flex items-center justify-center shrink-0 text-ink-950 shadow-sm group-hover:translate-x-1 transition-transform">
                 <ArrowRight className="w-3.5 h-3.5 text-lamp-600 stroke-[3]" />
@@ -138,7 +138,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
             {/* Outline circle icon with text */}
             <button
               onClick={() => onNavigate("projects")}
-              className="inline-flex items-center gap-3 bg-transparent border-none p-0 group cursor-pointer"
+              className="inline-flex items-center justify-center sm:justify-start gap-3 bg-transparent border-none py-1 px-0 group cursor-pointer"
             >
               <div className="w-11 h-11 rounded-full border border-ink-700 hover:border-glow-500/50 flex items-center justify-center shrink-0 transition-all duration-300 hover:scale-105">
                 <ArrowUpRight className="w-4 h-4 text-ink-200 group-hover:text-glow-400 transition-colors" />
@@ -151,10 +151,10 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
         </div>
 
         {/* Right Column - Bento Stat Card & Interactive Contact Console */}
-        <div id="contact-form-section" className="col-span-1 lg:col-span-5 flex flex-col gap-6 w-full max-w-lg mx-auto">
+        <div id="contact-form-section" className="col-span-1 lg:col-span-5 flex flex-col gap-5 sm:gap-6 w-full max-w-lg mx-auto">
           
           {/* Floating Bento Stat Card */}
-          <div className="glass relative w-full rounded-3xl border p-6 sm:p-8 hover:border-glow-500/20 transition-all duration-500 group">
+          <div className="glass relative w-full rounded-2xl sm:rounded-3xl border p-5 sm:p-8 hover:border-glow-500/20 transition-all duration-500 group">
             {/* Decorative Top glow */}
             <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-glow-500 to-transparent rounded-full" />
             
@@ -184,7 +184,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
           </div>
 
           {/* Interactive Form Box - Clean, Futuristic Console Form */}
-          <div className="glass-strong w-full rounded-3xl border p-6 sm:p-8">
+          <div className="glass-strong w-full rounded-2xl sm:rounded-3xl border p-5 sm:p-8">
             <AnimatePresence mode="wait">
               {!formSubmitted ? (
                 <motion.div
@@ -199,7 +199,8 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                   </h3>
                   <p className="text-xs text-ink-300 font-mono mb-6 uppercase tracking-wider text-left">
                     Tell me about your project
-                  </p>                  <form onSubmit={handleSubmit} className="space-y-4">
+                  </p>
+                  <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="text-left">
                       <label className="block text-xs font-mono uppercase tracking-widest text-ink-300 mb-1.5">
                         Name
@@ -210,7 +211,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                         value={formState.name}
                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                         placeholder="Your name"
-                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-xs sm:text-sm transition-colors font-sans"
+                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-base sm:text-sm transition-colors font-sans"
                       />
                     </div>
 
@@ -224,7 +225,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                         value={formState.email}
                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                         placeholder="you@example.com"
-                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-xs sm:text-sm transition-colors font-sans"
+                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-base sm:text-sm transition-colors font-sans"
                       />
                     </div>
 
@@ -238,7 +239,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                         value={formState.message}
                         onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                         placeholder="Describe your project, timeline and goals..."
-                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-xs sm:text-sm transition-colors font-sans resize-none leading-relaxed"
+                        className="glass-field w-full px-4 py-3 border rounded-xl text-ice-100 placeholder-ink-500 focus:outline-none text-base sm:text-sm transition-colors font-sans resize-none leading-relaxed"
                       />
                     </div>
 
@@ -363,11 +364,11 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
       </main>
 
       {/* Futuristic footer row of credentials */}
-      <footer className="mt-auto glass rounded-2xl px-6 py-4 flex-shrink-0 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-4 sm:px-6 py-4 flex-shrink-0 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em] sm:tracking-[0.2em] text-ink-300">
         <div>© 2026 S.HESHAVARSHAAN. DESIGN. DEVELOP. DELIVER.</div>
-        <div className="flex gap-4">
-          <a href="mailto:heshavarshan@gmail.com" className="hover:text-glow-400 transition-colors">heshavarshan@gmail.com</a>
-          <span>·</span>
+        <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1">
+          <a href="mailto:heshavarshan@gmail.com" className="hover:text-glow-400 transition-colors break-all">heshavarshan@gmail.com</a>
+          <span className="hidden sm:inline">·</span>
           <span>0740 464 926</span>
         </div>
       </footer>

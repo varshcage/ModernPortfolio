@@ -18,7 +18,7 @@ export default function App() {
   const [activeModal, setActiveModal] = useState<"login" | "signup" | "watch" | "action" | null>(null);
 
   return (
-    <div id="cyber-root" className="h-screen w-screen bg-ink-950 text-ice-100 flex items-center justify-center font-sans selection:bg-glow-600 selection:text-ice-100 overflow-hidden p-0 m-0 relative">
+    <div id="cyber-root" className="h-dvh w-full bg-ink-950 text-ice-100 flex items-center justify-center font-sans selection:bg-glow-600 selection:text-ice-100 overflow-hidden p-0 m-0 relative">
 
       {/* Background Looping Video - Desktop */}
       <video
@@ -41,8 +41,8 @@ export default function App() {
       />
 
       {/* Subtle vignette/dark overlay over video to ensure text is fully readable */}
-      <div className={`absolute inset-0 bg-gradient-to-r transition-all duration-500 pointer-events-none z-10 ${currentPage === "hero"
-        ? "from-ink-950/85 via-ink-950/45 to-ink-950/5"
+      <div className={`absolute inset-0 bg-gradient-to-b md:bg-gradient-to-r transition-all duration-500 pointer-events-none z-10 ${currentPage === "hero"
+        ? "from-ink-950/80 via-ink-950/65 to-ink-950/75 md:from-ink-950/85 md:via-ink-950/45 md:to-ink-950/5"
         : "from-ink-950/90 via-ink-950/88 to-ink-950/90"
         }`} />
 
@@ -102,7 +102,7 @@ export default function App() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="relative w-full max-w-md p-6 glass-strong rounded-2xl overflow-hidden z-50"
+              className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto p-5 sm:p-6 glass-strong rounded-2xl z-50"
             >
               {/* Close Button */}
               <button

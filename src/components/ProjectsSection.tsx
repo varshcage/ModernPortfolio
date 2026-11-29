@@ -195,7 +195,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -30 }}
       transition={{ duration: 0.6, ease: "easeInOut" }}
-      className="w-full h-full relative z-20 flex flex-col p-6 sm:p-8 md:p-12 lg:p-16 overflow-y-auto"
+      className="w-full h-full relative z-20 flex flex-col px-4 py-4 sm:p-8 md:p-12 lg:p-16 overflow-y-auto overflow-x-hidden"
     >
       <Header 
         currentPage="projects" 
@@ -203,24 +203,24 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
         onOpenModal={onOpenModal} 
       />
 
-      <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
-        <section className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mt-4 mb-10">
-          <div className="max-w-2xl text-left glass-strong rounded-3xl p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-lamp-500" />
+      <main className="flex-grow py-4 sm:py-10 max-w-7xl mx-auto w-full">
+        <section className="flex flex-col gap-5 sm:gap-6 md:flex-row md:items-end md:justify-between mt-2 sm:mt-4 mb-8 sm:mb-10">
+          <div className="max-w-2xl text-left glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-8">
+            <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+              <span className="w-6 sm:w-8 h-px bg-lamp-500 shrink-0" />
               <span className="font-mono text-glow-500 text-xs uppercase tracking-widest">03 — Projects</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-ice-100 uppercase leading-tight">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-ice-100 uppercase leading-tight">
               Selected <br />
               <span className="text-lamp-400">Work</span>
             </h2>
-            <div className="mt-5 h-0.5 w-16 bg-gradient-to-r from-glow-500 to-lamp-500" />
-            <p className="mt-6 text-ink-200 text-base leading-relaxed max-w-xl font-body">
+            <div className="mt-4 sm:mt-5 h-0.5 w-16 bg-gradient-to-r from-glow-500 to-lamp-500" />
+            <p className="mt-4 sm:mt-6 text-ink-200 text-sm sm:text-base leading-relaxed max-w-xl font-body">
               A more structured view of product, system, and interface work across frontend engineering, full-stack delivery, and visual design.
             </p>
           </div>
 
-          <div className="glass flex items-center gap-2 border p-1.5 rounded-full self-start">
+          <div className="glass grid grid-cols-2 sm:flex sm:items-center gap-1.5 sm:gap-2 border p-1.5 rounded-2xl sm:rounded-full w-full sm:w-auto self-start">
             {[
               { id: "all", label: "All Works" },
               { id: "featured", label: "Featured" },
@@ -230,7 +230,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id as any)}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-none ${
+                className={`px-3 sm:px-4 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer border-none whitespace-nowrap text-center ${
                   filter === tab.id
                     ? "bg-lamp-500 text-ink-950 shadow-[0_0_15px_rgba(255,154,60,0.3)]"
                     : "text-ink-300 hover:text-ice-100 bg-transparent"
@@ -243,18 +243,18 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
         </section>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-3 gap-4 mb-10">
-          <div className="glass rounded-2xl border px-4 py-4 text-center">
-            <div className="font-display text-2xl font-semibold text-ice-100">{projectCount}</div>
-            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-300">Projects</div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-8 sm:mb-10">
+          <div className="glass rounded-2xl border px-2 py-3.5 sm:px-4 sm:py-4 text-center">
+            <div className="font-display text-xl sm:text-2xl font-semibold text-ice-100">{projectCount}</div>
+            <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-[0.18em] text-ink-300">Projects</div>
           </div>
-          <div className="glass rounded-2xl border px-4 py-4 text-center">
-            <div className="font-display text-2xl font-semibold text-ice-100">{featuredProjects.length}</div>
-            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-300">Featured</div>
+          <div className="glass rounded-2xl border px-2 py-3.5 sm:px-4 sm:py-4 text-center">
+            <div className="font-display text-xl sm:text-2xl font-semibold text-ice-100">{featuredProjects.length}</div>
+            <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-[0.18em] text-ink-300">Featured</div>
           </div>
-          <div className="glass rounded-2xl border px-4 py-4 text-center">
-            <div className="font-display text-2xl font-semibold text-ice-100">SVG</div>
-            <div className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-300">Stack Marks</div>
+          <div className="glass rounded-2xl border px-2 py-3.5 sm:px-4 sm:py-4 text-center">
+            <div className="font-display text-xl sm:text-2xl font-semibold text-ice-100">SVG</div>
+            <div className="mt-1 text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-[0.18em] text-ink-300">Stack Marks</div>
           </div>
         </div>
 
@@ -307,12 +307,12 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
                     <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/20 to-transparent pointer-events-none" />
                   </div>
 
-                  <div className="p-6 flex flex-col flex-grow text-left">
-                    <div className="flex items-center justify-between">
-                      <span className="text-glow-400 text-xs font-mono uppercase tracking-widest font-bold">
+                  <div className="p-5 sm:p-6 flex flex-col flex-grow text-left">
+                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                      <span className="text-glow-400 text-xs font-mono uppercase tracking-wider sm:tracking-widest font-bold">
                         {project.category}
                       </span>
-                      <span className="text-ink-300 text-xs font-mono uppercase tracking-widest">
+                      <span className="text-ink-300 text-xs font-mono uppercase tracking-wider sm:tracking-widest shrink-0">
                         {project.timeline}
                       </span>
                     </div>
@@ -381,7 +381,7 @@ export default function ProjectsSection({ onNavigate, onOpenModal }: ProjectsSec
         </section>
       </main>
 
-      <footer className="mt-auto glass rounded-2xl px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-4 sm:px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.2em] text-ink-300">
         <div>© 2026 S.HESHAVARSHAAN. DESIGN. DEVELOP. DELIVER.</div>
         <button
           onClick={() => onNavigate("contact")}
