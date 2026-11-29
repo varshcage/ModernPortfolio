@@ -95,7 +95,7 @@ function TechLogo({ item }: { item: TechItem }) {
 
   if (hasError) {
     return (
-      <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ink-850 text-[10px] font-bold tracking-wide text-glow-400">
+      <div className="flex h-8 w-8 items-center justify-center rounded-md bg-ink-850 text-xs font-bold tracking-wide text-glow-400">
         {getFallbackLabel(item.name)}
       </div>
     );
@@ -105,7 +105,7 @@ function TechLogo({ item }: { item: TechItem }) {
     <img
       src={getTechIcon(item.slug)}
       alt={`${item.name} logo`}
-      className={`h-7 w-7 object-contain ${item.invertInDark ? 'dark:invert dark:brightness-200' : ''}`}
+      className={`h-7 w-7 object-contain ${item.invertInDark ? 'invert brightness-200' : ''}`}
       loading="lazy"
       decoding="async"
       onError={() => setHasError(true)}
@@ -139,17 +139,17 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
       <main className="flex-grow py-6 sm:py-10 max-w-7xl mx-auto w-full">
         {/* Intro Banner */}
         <section className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mt-4 mb-10">
-          <div className="max-w-2xl text-left">
+          <div className="max-w-2xl text-left glass-strong rounded-3xl p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-8 h-px bg-lamp-500" />
               <span className="font-mono text-glow-500 text-xs uppercase tracking-widest">02 — My Skills</span>
             </div>
-            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-ice-100 uppercase leading-none">
+            <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-ice-100 uppercase leading-tight">
               Tech Stack &amp;<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-ice-100 via-glow-400 to-lamp-500 italic">Professional Toolbox</span>
+              <span className="text-lamp-400">Professional Toolbox</span>
             </h2>
             <div className="mt-5 h-0.5 w-16 bg-gradient-to-r from-glow-500 to-lamp-500" />
-            <p className="mt-6 text-ink-200 text-sm leading-relaxed max-w-xl font-body">
+            <p className="mt-6 text-ink-200 text-base leading-relaxed max-w-xl font-body">
               A comprehensive directory of my multi-disciplinary expertise. I balance deep code engineering logic with sophisticated visual design system software.
             </p>
           </div>
@@ -158,15 +158,15 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
           <div className="grid grid-cols-3 gap-3 sm:min-w-[340px] w-full lg:w-auto">
             <div className="glass rounded-2xl border p-4 text-center">
               <div className="font-display text-2xl font-black text-lamp-500">{totalTechs}</div>
-              <div className="mt-1 text-[9px] uppercase tracking-wider text-ink-300">Technologies</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Technologies</div>
             </div>
             <div className="glass rounded-2xl border p-4 text-center">
               <div className="font-display text-2xl font-black text-lamp-500">{techGroups.length}</div>
-              <div className="mt-1 text-[9px] uppercase tracking-wider text-ink-300">Domains</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Domains</div>
             </div>
             <div className="glass rounded-2xl border p-4 text-center">
               <div className="font-display text-2xl font-black text-lamp-500">SVG</div>
-              <div className="mt-1 text-[9px] uppercase tracking-wider text-ink-300">Brand Icons</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-ink-300">Brand Icons</div>
             </div>
           </div>
         </section>
@@ -198,7 +198,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                   <div className="text-left">
                     <div className="flex items-center gap-2.5 text-glow-400 mb-1">
                       <GroupIcon className="w-5 h-5 text-glow-400" />
-                      <span className="font-mono text-[10px] tracking-widest uppercase text-ink-300">Domain {groupIndex + 1}</span>
+                      <span className="font-mono text-xs tracking-widest uppercase text-ink-300">Domain {groupIndex + 1}</span>
                     </div>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-ice-100 group-hover:text-glow-400 transition-colors">
                       {group.title}
@@ -208,7 +208,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                     </p>
                   </div>
 
-                  <span className="glass-field shrink-0 rounded-full border px-3 py-1 text-[9px] font-mono uppercase tracking-[0.15em] text-ink-300">
+                  <span className="glass-field shrink-0 rounded-full border px-3 py-1 text-xs font-mono uppercase tracking-[0.15em] text-ink-300">
                     {group.items.length} Skills
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                             <p className="truncate text-sm font-semibold text-ice-100 group-hover/item:text-glow-400 transition-colors">
                               {item.name}
                             </p>
-                            <p className="truncate text-[10px] text-ink-300 font-normal">
+                            <p className="truncate text-xs text-ink-300 font-normal">
                               {item.note}
                             </p>
                           </div>
@@ -242,7 +242,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                         {/* Star + percentage */}
                         <div className="flex items-center gap-1">
                           <Star className="w-3 h-3 text-lamp-500 fill-lamp-500" />
-                          <span className="text-[11px] font-mono font-bold text-ink-300">{item.proficiency}%</span>
+                          <span className="text-xs font-mono font-bold text-ink-300">{item.proficiency}%</span>
                         </div>
                       </div>
 
@@ -250,9 +250,8 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                       <div className="w-full h-1 bg-ink-900 rounded-full overflow-hidden mt-1">
                         <motion.div
                           initial={{ width: 0 }}
-                          whileInView={{ width: `${item.proficiency}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
+                          animate={{ width: `${item.proficiency}%` }}
+                          transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
                           className="h-full bg-gradient-to-r from-glow-500 to-lamp-500 rounded-full"
                         />
                       </div>
@@ -280,7 +279,7 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
                   <h4 className="text-ice-100 font-display font-bold text-sm sm:text-base leading-snug">{cert.title}</h4>
                   <p className="text-ink-200 text-xs mt-1">{cert.issuer} · {cert.platform} {cert.type}</p>
                   {cert.url && (
-                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2 text-[11px] font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-2 text-xs font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
                       Verify <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
@@ -292,11 +291,11 @@ export default function SkillsSection({ onNavigate, onOpenModal }: SkillsSection
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto pt-6 border-t border-ink-900 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
         <div>THINK. CREATE. INNOVATE.</div>
         <button
           onClick={() => onNavigate("projects")}
-          className="bg-transparent border-none p-0 flex items-center gap-1.5 text-[10px] font-mono tracking-widest text-glow-400 hover:text-ice-100 transition-colors cursor-pointer uppercase"
+          className="bg-transparent border-none p-0 flex items-center gap-1.5 text-xs font-mono tracking-widest text-glow-400 hover:text-ice-100 transition-colors cursor-pointer uppercase"
         >
           EXPLORE PROJECTS <ArrowUpRight className="w-3.5 h-3.5" />
         </button>

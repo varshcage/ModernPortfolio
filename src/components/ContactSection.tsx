@@ -93,7 +93,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
       <main className="flex-grow grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center max-w-7xl mx-auto w-full mt-8 pb-12">
         
         {/* Left Column - Large Headings (Inspired directly by the reference image) */}
-        <div className="col-span-1 lg:col-span-7 flex flex-col justify-center text-left">
+        <div className="col-span-1 lg:col-span-7 flex flex-col justify-center text-left glass-strong rounded-3xl p-6 sm:p-10">
           {/* Top Label Tag */}
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-lamp-500" />
@@ -101,9 +101,9 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
           </div>
 
           {/* Reference Headline styled perfectly */}
-          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tighter leading-[0.9] text-ice-100 uppercase mt-2">
+          <h1 className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[0.9] text-ice-100 uppercase mt-2">
             BUILDING INTERFACES<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-ice-100 via-glow-400 to-lamp-500">
+            <span className="text-lamp-400">
               THAT ATTRACT.
             </span><br />
             ENGAGE. CONVERT.
@@ -113,7 +113,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
           <div className="w-20 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-400 mt-6 mb-6" />
 
           {/* Supporting Text */}
-          <p className="text-ink-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-normal text-ink-300/95">
+          <p className="text-ink-200 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl font-normal">
             I create modern, high-performing websites and user experiences that build trust, tell your story, and help your brand grow and convert visitors into loyal clients.
           </p>
 
@@ -130,7 +130,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
               <div className="w-6 h-6 rounded-full bg-ice-100 flex items-center justify-center shrink-0 text-ink-950 shadow-sm group-hover:translate-x-1 transition-transform">
                 <ArrowRight className="w-3.5 h-3.5 text-lamp-600 stroke-[3]" />
               </div>
-              <span className="text-xs sm:text-sm font-extrabold tracking-wider text-ice-100 uppercase font-display">
+              <span className="text-xs sm:text-sm font-extrabold tracking-wider text-ink-950 uppercase font-display">
                 LET'S WORK TOGETHER
               </span>
             </button>
@@ -159,7 +159,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
             <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-glow-500 to-transparent rounded-full" />
             
             <div className="flex justify-between items-start mb-6">
-              <span className="text-[10px] font-mono tracking-wider text-ink-300 uppercase">Let’s talk</span>
+              <span className="text-xs font-mono tracking-wider text-ink-300 uppercase">Let’s talk</span>
               {/* Glow circle with Arrow */}
               <div className="w-10 h-10 rounded-full bg-glow-600/10 border border-glow-500/30 flex items-center justify-center text-glow-500 group-hover:bg-lamp-400 group-hover:text-ink-950 transition-all duration-300">
                 <ArrowUpRight className="w-5 h-5" />
@@ -174,7 +174,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
             <div className="w-full h-px bg-glow-500/40 mb-5" />
 
             <div className="flex items-baseline gap-4">
-              <div className="font-display text-4xl sm:text-5xl font-black bg-gradient-to-r from-ice-100 via-ice-100 to-ink-500 bg-clip-text text-transparent">
+              <div className="font-display text-4xl sm:text-5xl font-black text-ice-100">
                 98%
               </div>
               <div className="text-xs text-ink-200 uppercase tracking-widest font-body text-left">
@@ -201,7 +201,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                     Tell me about your project
                   </p>                  <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="text-left">
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-ink-300 mb-1.5">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-ink-300 mb-1.5">
                         Name
                       </label>
                       <input
@@ -215,7 +215,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                     </div>
 
                     <div className="text-left">
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-ink-300 mb-1.5">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-ink-300 mb-1.5">
                         Email
                       </label>
                       <input
@@ -229,7 +229,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                     </div>
 
                     <div className="text-left">
-                      <label className="block text-[10px] font-mono uppercase tracking-widest text-ink-300 mb-1.5">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-ink-300 mb-1.5">
                         Message
                       </label>
                       <textarea
@@ -272,7 +272,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
 
                       <a
                         href={getMailtoLink()}
-                        className="glass w-full py-2.5 rounded-xl border text-ink-200 hover:text-ice-100 bg-transparent text-center font-bold text-[10px] tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer decoration-none font-display"
+                        className="glass w-full py-2.5 rounded-xl border text-ink-200 hover:text-ice-100 hover:border-glow-500/40 text-center font-bold text-xs tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer decoration-none font-display"
                       >
                         Or open your mail app
                       </a>
@@ -324,7 +324,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
                             setFormSubmitted(false);
                             setIsUsingMailtoFallback(false);
                           }}
-                          className="text-[10px] text-ink-300 hover:text-ice-100 font-mono uppercase tracking-widest cursor-pointer mt-2 bg-transparent border-none"
+                          className="text-xs text-ink-300 hover:text-ice-100 font-mono uppercase tracking-widest cursor-pointer mt-2 bg-transparent border-none"
                         >
                           ← EDIT MESSAGE
                         </button>
@@ -363,7 +363,7 @@ export default function ContactSection({ onNavigate, onOpenModal }: ContactSecti
       </main>
 
       {/* Futuristic footer row of credentials */}
-      <footer className="mt-auto pt-8 border-t border-ink-900 flex-shrink-0 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-6 py-4 flex-shrink-0 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
         <div>© 2026 S.HESHAVARSHAAN. DESIGN. DEVELOP. DELIVER.</div>
         <div className="flex gap-4">
           <a href="mailto:heshavarshan@gmail.com" className="hover:text-glow-400 transition-colors">heshavarshan@gmail.com</a>

@@ -2,8 +2,80 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+
+  /* Dark midnight ink neutral scale */
+  --color-ink-0: #ffffff;
+  --color-ink-100: #e6edf8;
+  --color-ink-200: #cbd6e8;
+  --color-ink-300: #aab8d0;
+  --color-ink-500: #6b7c99;
+  --color-ink-600: #4b5b78;
+  --color-ink-700: #33415c;
+  --color-ink-800: #1f2a40;
+  --color-ink-850: #161f33;
+  --color-ink-900: #0f1729;
+  --color-ink-950: #060a14;
+
+  /* Crisp primary foreground */
+  --color-ice-100: #f4f8ff;
+
+  /* Electric blue accent */
+  --color-glow-300: #93c0ff;
+  --color-glow-400: #6ba8ff;
+  --color-glow-500: #4d94ff;
+  --color-glow-600: #2f78eb;
+  --color-glow-950: #0a1936;
+
+  /* Warm amber accent */
+  --color-lamp-400: #ffb266;
+  --color-lamp-500: #ff9a3c;
+  --color-lamp-600: #e88222;
+}
+
+@layer components {
+  .glass {
+    background: rgba(8, 13, 26, 0.68);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(148, 184, 245, 0.16);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-strong {
+    background: rgba(7, 11, 22, 0.82);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(148, 184, 245, 0.2);
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-flat {
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(148, 184, 245, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .glass-field {
+    background: rgba(10, 16, 30, 0.78);
+    border: 1px solid rgba(148, 184, 245, 0.18);
+  }
+
+  .glass-field:focus {
+    border-color: rgba(77, 148, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(77, 148, 255, 0.15);
+  }
+
+  .glass-chip {
+    background: rgba(77, 148, 255, 0.12);
+    border: 1px solid rgba(148, 184, 245, 0.18);
+  }
 }
 
 /* Custom scrollbar to match the Cyber theme */
@@ -12,14 +84,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #060a14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0e9dc0;
+  background: #4d94ff;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e1a91d;
+  background: #ff9a3c;
 }

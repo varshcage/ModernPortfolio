@@ -16,7 +16,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
     { icon: MapPin, label: "Base Location", value: "Badulla, Sri Lanka" },
     { icon: Mail, label: "Direct Email", value: "heshavarshan@gmail.com", href: "mailto:heshavarshan@gmail.com" },
     { icon: Phone, label: "Direct Phone", value: "+94 740 464 926", href: "tel:+94740464926" },
-    { icon: Linkedin, label: "Professional LinkedIn", value: "Srishanker Heshavarshaan", href: "www.linkedin.com/in/heshavarshaan-srishankar-104a34309" },
+    { icon: Linkedin, label: "Professional LinkedIn", value: "Srishanker Heshavarshaan", href: "https://www.linkedin.com/in/heshavarshaan-srishankar-104a34309" },
     { icon: Palette, label: "Creative Portfolio", value: "Varshcage on Behance", href: "#" },
   ];
 
@@ -57,16 +57,16 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-4">
 
           {/* Left Column - Detailed Professional Bio */}
-          <div className="col-span-1 lg:col-span-7 flex flex-col justify-start text-left">
+          <div className="col-span-1 lg:col-span-7 flex flex-col justify-start text-left glass-strong rounded-3xl p-6 sm:p-8 lg:p-10">
             {/* Header and title */}
             <div className="mb-6">
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-lamp-500" />
                 <span className="text-glow-500 text-xs font-mono tracking-[0.3em] uppercase">01 — About Me</span>
               </div>
-              <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tighter leading-[0.85] text-ice-100 uppercase mt-3">
+              <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.1] text-ice-100 uppercase mt-3">
                 Developer<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-ice-100 via-glow-400 to-lamp-500">by Logic</span>
+                <span className="text-lamp-400">by Logic</span>
               </h2>
               <div className="w-16 h-0.5 bg-gradient-to-r from-glow-500 to-lamp-500 mt-6" />
             </div>
@@ -105,7 +105,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
 
             {/* Multi-Cards layout for Experience/Education */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-              <div className="glass p-5 rounded-2xl border">
+              <div className="glass-flat p-5 rounded-2xl border">
                 <div className="flex items-center gap-3 text-glow-500 mb-3">
                   <GraduationCap className="w-5 h-5" />
                   <span className="text-xs font-mono uppercase tracking-widest text-ink-200">Education</span>
@@ -114,7 +114,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                 <p className="text-ink-300 text-xs mt-1">Specializing in Web Technologies & User Experience</p>
               </div>
 
-              <div className="glass p-5 rounded-2xl border">
+              <div className="glass-flat p-5 rounded-2xl border">
                 <div className="flex items-center gap-3 text-lamp-500 mb-3">
                   <Award className="w-5 h-5" />
                   <span className="text-xs font-mono uppercase tracking-widest text-ink-200">Freelance Focus</span>
@@ -129,7 +129,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
               <p className="text-xs text-ink-300 uppercase tracking-widest font-mono mb-3">Certifications</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {certifications.map((cert, idx) => (
-                  <div key={cert.title} className="glass p-5 rounded-2xl border">
+                  <div key={cert.title} className="glass-flat p-5 rounded-2xl border">
                     <div className={`flex items-center gap-3 mb-3 ${idx % 2 === 0 ? "text-glow-500" : "text-lamp-500"}`}>
                       <BadgeCheck className="w-5 h-5" />
                       <span className="text-xs font-mono uppercase tracking-widest text-ink-200">{cert.platform} {cert.type}</span>
@@ -137,7 +137,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                     <h4 className="text-ice-100 font-bold text-sm">{cert.title}</h4>
                     <p className="text-ink-300 text-xs mt-1">{cert.issuer}</p>
                     {cert.url && (
-                      <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-[11px] font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
+                      <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 mt-3 text-xs font-mono uppercase tracking-widest text-glow-400 hover:text-lamp-400 transition-colors">
                         Verify <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
@@ -170,7 +170,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
               {stats.map((stat, idx) => (
                 <div key={idx} className="glass rounded-2xl border px-4 py-5 text-center shadow-lg">
                   <div className="font-display text-2xl sm:text-3xl font-black text-lamp-500">{stat.value}</div>
-                  <div className="mt-1 text-[10px] uppercase tracking-[0.15em] text-ink-300 leading-tight">{stat.label}</div>
+                  <div className="mt-1 text-xs uppercase tracking-[0.15em] text-ink-300 leading-tight">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -219,10 +219,10 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                               href={aboutInfo[activeCarouselIdx].href}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-ice-100 text-sm sm:text-base font-medium hover:text-glow-400 transition-colors truncate block mt-1 flex items-center gap-1.5"
+                              className="text-ice-100 text-sm sm:text-base font-medium hover:text-glow-400 transition-colors mt-1 inline-flex items-center gap-1.5 max-w-full"
                             >
-                              {aboutInfo[activeCarouselIdx].value}
-                              <ExternalLink className="w-3.5 h-3.5 opacity-50 inline" />
+                              <span className="truncate">{aboutInfo[activeCarouselIdx].value}</span>
+                              <ExternalLink className="w-3.5 h-3.5 opacity-60 shrink-0" />
                             </a>
                           ) : (
                             <p className="text-ice-100 text-sm sm:text-base font-medium mt-1 truncate">
@@ -235,7 +235,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
                       <div className="mt-auto pt-3 border-t border-ink-900">
                         <div className="flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full bg-glow-500 animate-pulse" />
-                          <span className="text-[10px] text-ink-300 font-mono uppercase">{activeCarouselIdx + 1}/{aboutInfo.length}</span>
+                          <span className="text-xs text-ink-300 font-mono uppercase">{activeCarouselIdx + 1}/{aboutInfo.length}</span>
                         </div>
                       </div>
                     </motion.div>
@@ -283,7 +283,7 @@ export default function AboutSection({ onNavigate, onOpenModal }: AboutSectionPr
       </main>
 
       {/* Footer block */}
-      <footer className="mt-auto pt-6 border-t border-ink-900 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-mono uppercase tracking-[0.2em] text-ink-300">
+      <footer className="mt-auto glass rounded-2xl px-6 py-4 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-ink-300">
         <div>© 2026 S.HESHAVARSHAAN. DESIGN. DEVELOP. DELIVER.</div>
         <div className="flex gap-4">
           <span className="hover:text-glow-400 cursor-pointer" onClick={() => onNavigate("hero")}>BACK HOME &rarr;</span>

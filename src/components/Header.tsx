@@ -91,9 +91,7 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
     >
       <div
         className={`w-full flex items-center justify-between transition-all duration-500 ease-in-out h-14 rounded-2xl ${
-          isScrolled
-            ? "glass px-5"
-            : "bg-transparent border-transparent px-0"
+          "glass px-5"
         }`}
       >
         {/* Logo */}
@@ -110,7 +108,7 @@ export default function Header({ currentPage, onNavigate, onOpenModal }: HeaderP
             <button
               key={link.label}
               onClick={() => onNavigate(link.page)}
-              className={`hover:text-ice-100 transition-colors duration-300 relative py-1 group text-sm font-semibold cursor-pointer bg-transparent border-none p-0 ${
+              className={`hover:text-ice-100 transition-colors duration-300 relative py-1 px-0 group text-sm font-semibold cursor-pointer bg-transparent border-none ${
                 currentPage === link.page ? "text-ice-100" : "text-ink-200"
               }`}
             >

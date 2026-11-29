@@ -27,7 +27,7 @@ export default function App() {
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 hidden md:block opacity-90"
       />
 
       {/* Background Looping Video - Mobile */}
@@ -37,17 +37,15 @@ export default function App() {
         loop
         muted
         playsInline
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 block md:hidden"
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 block md:hidden opacity-90"
       />
 
       {/* Subtle vignette/dark overlay over video to ensure text is fully readable */}
       <div className={`absolute inset-0 bg-gradient-to-r transition-all duration-500 pointer-events-none z-10 ${currentPage === "hero"
-        ? "from-ink-950/80 via-ink-950/25 to-transparent"
-        : "from-ink-950/85 via-ink-950/70 to-ink-950/80 backdrop-blur-[6px]"
+        ? "from-ink-950/85 via-ink-950/45 to-ink-950/5"
+        : "from-ink-950/90 via-ink-950/88 to-ink-950/90"
         }`} />
 
-      {/* Hexagonal overlay pattern for subtle dot-grid texture */}
-      <div className="absolute inset-0 bg-[radial-gradient(#4d94ff_0.5px,transparent_0.5px)] [background-size:16px_16px] opacity-[0.12] pointer-events-none z-10" />
 
       {/* --- PAGE CONTAINER WITH SLIDING TRANSITIONS --- */}
       <AnimatePresence mode="wait">
